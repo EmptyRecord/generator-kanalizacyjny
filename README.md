@@ -1,2 +1,2 @@
 # generator-kanalizacyjny
-Kanalizacyjny Generator Przepowidni v2 ™
+Kanalizacyjny Generator Przeprowiedni v2 ™
