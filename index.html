@@ -3,134 +3,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Kanalizacyjny Generator Przepowiedni</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: linear-gradient(135deg, #0f172a, #1e293b);
-        color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        margin: 0;
-        padding: 20px;
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+        radial-gradient(circle at top,
+        #19376d 0%,
+        #0f172a 45%,
+        #020617 100%);
+
+    color:white;
+}
+
+.card{
+    width:100%;
+    max-width:800px;
+
+    background:rgba(255,255,255,0.07);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:32px;
+
+    padding:50px 35px;
+
+    text-align:center;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.4);
+}
+
+.title{
+    font-size:clamp(2rem,5vw,3.4rem);
+    line-height:1.2;
+    color:#67c2ff;
+    margin-bottom:35px;
+}
+
+.prediction-card{
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:24px;
+
+    padding:30px;
+
+    margin-bottom:35px;
+}
+
+.prediction-label{
+
+    font-size:clamp(1.2rem,3vw,1.8rem);
+
+    line-height:1.6;
+
+    color:rgba(255,255,255,0.92);
+
+    margin-bottom:25px;
+}
+
+.prediction-result{
+
+    min-height:120px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    color:#8fd4ff;
+
+    font-size:clamp(2rem,5vw,2.8rem);
+
+    font-weight:700;
+}
+
+.oracle-status{
+
+    margin-top:18px;
+
+    color:#94a3b8;
+
+    font-size:0.95rem;
+
+    min-height:20px;
+
+    font-style:italic;
+}
+
+button{
+
+    border:none;
+
+    background:
+        linear-gradient(
+        135deg,
+        #80d0ff,
+        #a9e0ff);
+
+    color:#03121f;
+
+    padding:20px 45px;
+
+    border-radius:18px;
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:all .2s ease;
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(128,208,255,0.35);
+}
+
+button:disabled{
+
+    opacity:.8;
+
+    cursor:wait;
+}
+
+.counter{
+
+    margin-top:30px;
+
+    color:#94a3b8;
+
+    font-size:1rem;
+}
+
+.fade{
+    animation:reveal .45s ease;
+}
+
+@keyframes reveal{
+
+    from{
+        opacity:0;
+        transform:scale(.92);
     }
 
-    .card {
-        background: rgba(255,255,255,0.08);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        padding: 40px;
-        max-width: 700px;
-        text-align: center;
-        box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@media(max-width:600px){
+
+    .card{
+        padding:35px 20px;
     }
 
-    h1 {
-        margin-top: 0;
-        color: #38bdf8;
+    .prediction-card{
+        padding:22px;
     }
 
-    #prediction {
-        font-size: 28px;
-        margin: 30px 0;
-        min-height: 120px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        line-height: 1.4;
+    button{
+        width:100%;
     }
+}
 
-    button {
-        background: #38bdf8;
-        border: none;
-        color: #0f172a;
-        font-size: 22px;
-        font-weight: bold;
-        padding: 15px 35px;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    button:hover {
-        transform: scale(1.05);
-        background: #7dd3fc;
-    }
-
-    .counter {
-        margin-top: 20px;
-        color: #94a3b8;
-        font-size: 14px;
-    }
 </style>
 </head>
 
 <body>
 
 <div class="card">
-    <h1>🔮 Kanalizacyjny Generator Przepowiedni 🔮</h1>
 
-    <div id="prediction">
-        Kliknij LOSUJ i poznaj przyszłość osiedlowej kanalizacji...
+    <h1 class="title">
+        🔮 Kanalizacyjny Generator Przepowiedni
+    </h1>
+
+    <div class="prediction-card">
+
+        <div class="prediction-label">
+            Kliknij przycisk i poznaj przyszłość osiedlowej kanalizacji...
+        </div>
+
+        <div class="prediction-result" id="prediction">
+            🔮 Oczekiwanie na wizję...
+        </div>
+
+        <div id="oracleStatus" class="oracle-status"></div>
+
     </div>
 
-    <button onclick="losuj()">
-        LOSUJ
+    <button id="drawButton" onclick="losuj()">
+        LOSUJ PRZEPOWIEDNIĘ
     </button>
 
     <div class="counter" id="counter">
         Liczba awarii przewidzianych dzisiaj: 0
     </div>
+
 </div>
 
 <script>
+
 const przepowiednie = [
-    "🧸 Pluszowy miś na wyprawie życia.",
-    "🧹 Mop po przegranej walce z grawitacją.",
-    "👶 Komplet dziecięcych śpiochów.",
-    "🚽 Ceramika sanitarna nieznanego pochodzenia.",
-    "🥔 Worek ziemniaków, bo czemu nie.",
-    "🐶 Gumowa kość psa bohatera.",
-    "🎄 Choinka, choć nie jest grudzień.",
-    "🩲 Tajemnicze majtki bez właściciela.",
-    "🥒 Ogórek, który zaszedł za daleko.",
-    "🧻 47 rolek papieru toaletowego.",
-    "🪣 Wiadro pełne rozczarowań.",
-    "🧦 Pojedyncza skarpetka z innego wymiaru.",
-    "🛴 Hulajnoga juniora.",
-    "🦄 Nadmuchiwany jednorożec.",
-    "🐟 Gumowa rybka.",
-    "💍 Obrączka... całe szczęście nie złota.",
-    "📺 Pilot od telewizora.",
-    "🥄 Łyżka, która chciała zostać łodzią podwodną.",
-    "🧸 Kolejna przytulanka. Tym razem większa.",
-    "🚴 Pół roweru.",
-    "🪑 Krzesło ogrodowe.",
-    "🦖 Dinozaur zabawka wielkości XXL.",
-    "🎾 Kolekcja piłeczek tenisowych.",
-    "👟 Jeden but. Znowu jeden but.",
-    "📦 Nierozpakowana paczka z Allegro.",
-    "🧙 Magiczny artefakt sąsiada z trzeciego piętra.",
-    "☠️ Coś, czego serwis odmówił opisania w raporcie."
+"🧸 Pluszowy miś na wyprawie życia.",
+"🧹 Mop po przegranej walce z grawitacją.",
+"👶 Komplet dziecięcych śpiochów.",
+"🚽 Ceramika sanitarna nieznanego pochodzenia.",
+"🥔 Worek ziemniaków, bo czemu nie.",
+"🐶 Gumowa kość psa bohatera.",
+"🎄 Choinka, choć nie jest grudzień.",
+"🩲 Tajemnicze majtki bez właściciela.",
+"🥒 Ogórek, który zaszedł za daleko.",
+"🧻 47 rolek papieru toaletowego.",
+"🪣 Wiadro pełne rozczarowań.",
+"🧦 Pojedyncza skarpetka z innego wymiaru.",
+"🛴 Hulajnoga juniora.",
+"🦄 Nadmuchiwany jednorożec.",
+"🐟 Gumowa rybka.",
+"💍 Obrączka... całe szczęście nie złota.",
+"📺 Pilot od telewizora.",
+"🥄 Łyżka, która chciała zostać łodzią podwodną.",
+"🧸 Kolejna przytulanka. Tym razem większa.",
+"🚴 Pół roweru.",
+"🪑 Krzesło ogrodowe.",
+"🦖 Dinozaur zabawka wielkości XXL.",
+"🎾 Kolekcja piłeczek tenisowych.",
+"👟 Jeden but. Znowu jeden but.",
+"📦 Nierozpakowana paczka z Allegro.",
+"🧙 Magiczny artefakt sąsiada z trzeciego piętra.",
+"☠️ Coś, czego serwis odmówił opisania w raporcie."
+];
+
+const komunikaty = [
+"🔮 Konsultacja z duchami kanalizacji...",
+"🌊 Odczytywanie ściekowej przyszłości...",
+"🧙 Interpretacja rurzej przepowiedni...",
+"🚰 Łączenie z wyrocznią przepompowni...",
+"📜 Analiza starożytnego zatoru..."
 ];
 
 let licznik = 0;
+let losowanieTrwa = false;
 
-function losuj() {
-    const indeks = Math.floor(Math.random() * przepowiednie.length);
+function losuj(){
 
-    document.getElementById('prediction').innerHTML =
-        "Według starożytnej przepowiedni przepompownia zostanie zapchana przez:<br><br><strong>" +
-        przepowiednie[indeks] +
-        "</strong>";
+    if(losowanieTrwa) return;
 
-    licznik++;
-    document.getElementById('counter').innerText =
-        "Liczba awarii przewidzianych dzisiaj: " + licznik;
+    losowanieTrwa = true;
+
+    const prediction =
+        document.getElementById("prediction");
+
+    const counter =
+        document.getElementById("counter");
+
+    const status =
+        document.getElementById("oracleStatus");
+
+    const button =
+        document.getElementById("drawButton");
+
+    button.disabled = true;
+    button.innerText = "PRZEPOWIADAM...";
+
+    status.innerText =
+        komunikaty[
+            Math.floor(
+                Math.random() * komunikaty.length
+            )
+        ];
+
+    const animacja = setInterval(() => {
+
+        const randomIndex =
+            Math.floor(
+                Math.random() * przepowiednie.length
+            );
+
+        prediction.innerHTML =
+            przepowiednie[randomIndex];
+
+    }, 80);
+
+    setTimeout(() => {
+
+        clearInterval(animacja);
+
+        const finalIndex =
+            Math.floor(
+                Math.random() * przepowiednie.length
+            );
+
+        prediction.innerHTML =
+        `<div class="fade">
+            ${przepowiednie[finalIndex]}
+        </div>`;
+
+        licznik++;
+
+        counter.innerText =
+            "Liczba awarii przewidzianych dzisiaj: "
+            + licznik;
+
+        status.innerText =
+            "✅ Przepowiednia została ujawniona.";
+
+        button.disabled = false;
+        button.innerText =
+            "LOSUJ PRZEPOWIEDNIĘ";
+
+        losowanieTrwa = false;
+
+    }, 1800);
 }
+
 </script>
 </body>
 </html>
