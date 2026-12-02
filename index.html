@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanalizacyjny Generator Przepowiedni</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 700px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-top: 0;
+        color: #38bdf8;
+    }
+
+    #prediction {
+        font-size: 28px;
+        margin: 30px 0;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.4;
+    }
+
+    button {
+        background: #38bdf8;
+        border: none;
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 15px 35px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: #7dd3fc;
+    }
+
+    .counter {
+        margin-top: 20px;
+        color: #94a3b8;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🔮 Kanalizacyjny Generator Przepowiedni 🔮</h1>
+
+    <div id="prediction">
+        Kliknij LOSUJ i poznaj przyszłość osiedlowej kanalizacji...
+    </div>
+
+    <button onclick="losuj()">
+        LOSUJ
+    </button>
+
+    <div class="counter" id="counter">
+        Liczba awarii przewidzianych dzisiaj: 0
+    </div>
+</div>
+
+<script>
+const przepowiednie = [
+    "🧸 Pluszowy miś na wyprawie życia.",
+    "🧹 Mop po przegranej walce z grawitacją.",
+    "👶 Komplet dziecięcych śpiochów.",
+    "🚽 Ceramika sanitarna nieznanego pochodzenia.",
+    "🥔 Worek ziemniaków, bo czemu nie.",
+    "🐶 Gumowa kość psa bohatera.",
+    "🎄 Choinka, choć nie jest grudzień.",
+    "🩲 Tajemnicze majtki bez właściciela.",
+    "🥒 Ogórek, który zaszedł za daleko.",
+    "🧻 47 rolek papieru toaletowego.",
+    "🪣 Wiadro pełne rozczarowań.",
+    "🧦 Pojedyncza skarpetka z innego wymiaru.",
+    "🛴 Hulajnoga juniora.",
+    "🦄 Nadmuchiwany jednorożec.",
+    "🐟 Gumowa rybka.",
+    "💍 Obrączka... całe szczęście nie złota.",
+    "📺 Pilot od telewizora.",
+    "🥄 Łyżka, która chciała zostać łodzią podwodną.",
+    "🧸 Kolejna przytulanka. Tym razem większa.",
+    "🚴 Pół roweru.",
+    "🪑 Krzesło ogrodowe.",
+    "🦖 Dinozaur zabawka wielkości XXL.",
+    "🎾 Kolekcja piłeczek tenisowych.",
+    "👟 Jeden but. Znowu jeden but.",
+    "📦 Nierozpakowana paczka z Allegro.",
+    "🧙 Magiczny artefakt sąsiada z trzeciego piętra.",
+    "☠️ Coś, czego serwis odmówił opisania w raporcie."
+];
+
+let licznik = 0;
+
+function losuj() {
+    const indeks = Math.floor(Math.random() * przepowiednie.length);
+
+    document.getElementById('prediction').innerHTML =
+        "Według starożytnej przepowiedni przepompownia zostanie zapchana przez:<br><br><strong>" +
+        przepowiednie[indeks] +
+        "</strong>";
+
+    licznik++;
+    document.getElementById('counter').innerText =
+        "Liczba awarii przewidzianych dzisiaj: " + licznik;
+}
+</script>
+</body>
+</html>
